@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>إلى روز</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+background:#000;
+color:#fff;
+font-family:Cairo,sans-serif;
+overflow-x:hidden;
+}
+
+#intro{
+position:fixed;
+inset:0;
+z-index:5;
+display:grid;
+place-items:center;
+text-align:center;
+padding:24px;
+background:#000;
+transition:opacity .8s,transform .8s;
+}
+
+.introbox{max-width:440px}
+
+h1{
+color:#fff;
+font-size:clamp(30px,7vw,43px);
+margin-bottom:28px;
+}
+
+button{
+border:1px solid #fff;
+border-radius:40px;
+padding:14px 45px;
+background:#fff;
+color:#000;
+font:700 21px Cairo;
+box-shadow:0 5px 25px #ffffff25;
+cursor:pointer;
+transition:.3s;
+}
+
+button:active{transform:scale(.95)}
+
+#main{
+display:none;
+padding:28px 14px 55px;
+background:#000;
+min-height:100vh;
+}
+
+.content{
+max-width:720px;
+margin:auto;
+text-align:center;
+position:relative;
+z-index:1;
+}
+
+.headline{
+font-size:clamp(25px,6.5vw,42px);
+line-height:1.7;
+color:#fff;
+text-shadow:0 0 15px #ffffff30;
+margin:8px 0 16px;
+}
+
+.photos{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+margin:-10px auto 25px;
+}
+
+.photo{
+position:relative;
+width:min(37vw,180px);
+aspect-ratio:1;
+border:3px solid #aaa;
+border-radius:23px;
+overflow:hidden;
+background:#111;
+box-shadow:0 0 18px #ffffff20;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.photo span{
+position:absolute;
+inset:0;
+display:grid;
+place-content:center;
+color:#ddd;
+font-size:14px;
+pointer-events:none;
+}
+
+.photo img:not([src=""])+span{display:none}
+
+.between{
+font-family:Arial,sans-serif;
+font-size:43px;
+font-weight:400;
+color:#fff;
+text-shadow:0 0 15px #fff8;
+line-height:1;
+}
+
+.bouquet{
+width:min(100%,540px);
+height:auto;
+display:block;
+margin:0 auto 20px;
+filter:drop-shadow(0 12px 22px #0008);
+border-radius:18px;
+}
+
+.poem{
+font-family:Amiri,serif;
+font-size:clamp(22px,5.5vw,30px);
+line-height:2;
+background:#ffffff08;
+border:1px solid #ffffff35;
+border-radius:24px;
+padding:20px 14px;
+margin:8px auto;
+color:#eee;
+}
+
+.poem p{margin:0 0 8px}
+.poem .last{color:#fff}
+
+@media(max-width:420px){
+.photos{
+gap:7px;
+margin-bottom:25px;
+}
+
+.photo{border-radius:17px}
+.between{font-size:35px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="intro">
+<div class="introbox">
+<h1>دوسي هنا</h1>
+<button id="openBtn">اضغط</button>
+</div>
+</section>
+
+<main id="main">
+<div class="content">
+
+<h2 class="headline">
+أحبك يا أجمل روز شفتها في حياتي
+</h2>
+
+<div class="photos">
+
+<div class="photo">
+<img src="her.jpg" alt="صورتها"
+onload="this.nextElementSibling.style.display='none'"
+onerror="this.style.display='none'">
+<span>صورتها<br>her.jpg</span>
+</div>
+
+<div class="between">♡</div>
+
+<div class="photo">
+<img src="me.jpg" alt="صورتك"
+onload="this.nextElementSibling.style.display='none'"
+onerror="this.style.display='none'">
+<span>صورتك<br>me.jpg</span>
+</div>
+
+</div>
+
+<video
+class="bouquet"
+id="bouquet"
+src="bouquet.mp4"
+playsinline
+preload="auto">
+</video>
+
+<audio
+id="loveSong"
+src="song.mp3"
+preload="auto"
+loop>
+</audio>
+
+<div class="poem">
+
+<p>
+لو مال قلبي عن هواك نزعته<br>
+و شريت قلبا في هواك يذوب
+</p>
+
+<p>
+آيات حبك في فؤادي أحكمت<br>
+من قال أني عن هواك أتوب.....
+</p>
+
+<p class="last">
+فلو أني طُعنت بالفِ رمُحٍ ،نجوتُ،<br>
+ومتُ مِن شوقي إليكَ
+</p>
+
+</div>
+
+</div>
+</main>
+
+<script>
+
+const intro = document.getElementById('intro');
+const main = document.getElementById('main');
+const bouquet = document.getElementById('bouquet');
+const loveSong = document.getElementById('loveSong');
+
+let replayTimer = null;
+let entered = false;
+
+document.getElementById('openBtn').addEventListener('click', () => {
+
+if(entered) return;
+entered = true;
+
+intro.style.opacity = '0';
+intro.style.transform = 'scale(1.05)';
+
+setTimeout(() => {
+
+intro.style.display = 'none';
+main.style.display = 'block';
+
+window.scrollTo(0,0);
+
+bouquet.play().catch(()=>{});
+loveSong.play().catch(()=>{});
+
+},800);
+
+});
+
+bouquet.addEventListener('ended', () => {
+
+clearTimeout(replayTimer);
+
+replayTimer = setTimeout(() => {
+
+bouquet.currentTime = 0;
+bouquet.play().catch(()=>{});
+
+},5000);
+
+});
+
+</script>
+
+</body>
+</html>
